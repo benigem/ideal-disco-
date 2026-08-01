@@ -1,0 +1,591 @@
+/* =========================================================
+   Liquid Glass Chat — style.css
+   طراحی به سبک iOS 2026 با افکت شیشه‌ای مایع
+   ========================================================= */
+
+:root {
+  --font-main: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ---- روشن (Light) ---- */
+  --bg-1: #eef1fb;
+  --bg-2: #e4ebfa;
+  --blob-a: #a8c8ff;
+  --blob-b: #c9a8ff;
+  --blob-c: #ffd7e6;
+  --blob-d: #b9fff0;
+
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-strong: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: rgba(31, 45, 90, 0.12);
+  --glass-inset: rgba(255, 255, 255, 0.35);
+  --glass-inset-border: rgba(255, 255, 255, 0.55);
+
+  --text-primary: #12172b;
+  --text-secondary: #5b6178;
+  --text-tertiary: #8a90a6;
+
+  --accent-1: #4f7bff;
+  --accent-2: #9b6bff;
+  --accent-grad: linear-gradient(135deg, #5b8bff 0%, #a06bff 100%);
+
+  --bubble-mine: linear-gradient(135deg, #5b8bff 0%, #8a6bff 100%);
+  --bubble-mine-text: #ffffff;
+  --bubble-other: rgba(255, 255, 255, 0.6);
+  --bubble-other-text: #12172b;
+
+  --danger: #ff5470;
+
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg-1: #0a0c16;
+  --bg-2: #10132a;
+  --blob-a: #3350a8;
+  --blob-b: #6a3fbf;
+  --blob-c: #a13f77;
+  --blob-d: #1f8f8a;
+
+  --glass-bg: rgba(30, 33, 56, 0.45);
+  --glass-bg-strong: rgba(36, 40, 66, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: rgba(0, 0, 0, 0.45);
+  --glass-inset: rgba(255, 255, 255, 0.06);
+  --glass-inset-border: rgba(255, 255, 255, 0.12);
+
+  --text-primary: #f2f3fb;
+  --text-secondary: #b1b5d1;
+  --text-tertiary: #767c9c;
+
+  --accent-1: #7c9fff;
+  --accent-2: #c08bff;
+  --accent-grad: linear-gradient(135deg, #7c9fff 0%, #c08bff 100%);
+
+  --bubble-mine: linear-gradient(135deg, #6b8bff 0%, #a06bff 100%);
+  --bubble-mine-text: #ffffff;
+  --bubble-other: rgba(255, 255, 255, 0.08);
+  --bubble-other-text: #f2f3fb;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  color: var(--text-primary);
+  position: relative;
+  min-height: 100dvh;
+  transition: background 0.6s ease, color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ پس‌زمینه‌ی مایع متحرک ============ */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.blob-1 {
+  width: 45vw; height: 45vw;
+  background: var(--blob-a);
+  top: -10%; right: -10%;
+  animation: float1 22s ease-in-out infinite;
+}
+.blob-2 {
+  width: 38vw; height: 38vw;
+  background: var(--blob-b);
+  bottom: -15%; left: -10%;
+  animation: float2 26s ease-in-out infinite;
+}
+.blob-3 {
+  width: 28vw; height: 28vw;
+  background: var(--blob-c);
+  top: 40%; left: 30%;
+  animation: float3 30s ease-in-out infinite;
+}
+.blob-4 {
+  width: 24vw; height: 24vw;
+  background: var(--blob-d);
+  bottom: 10%; right: 15%;
+  animation: float1 18s ease-in-out infinite reverse;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-6%, 8%) scale(1.1); }
+  66% { transform: translate(4%, -6%) scale(0.95); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(8%, -8%) scale(1.15); }
+  70% { transform: translate(-5%, 5%) scale(0.9); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-45%, -55%) scale(1.2); }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ کلاس شیشه‌ای پایه (Liquid Glass) ============ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 8px 32px var(--glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.glass-inset {
+  background: var(--glass-inset);
+  border: 1px solid var(--glass-inset-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ============ دکمه تغییر تم ============ */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 50;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+.theme-toggle:hover { transform: scale(1.08) rotate(-8deg); }
+.theme-toggle:active { transform: scale(0.92); }
+.theme-toggle svg { width: 20px; height: 20px; position: absolute; transition: opacity .35s ease, transform .5s ease; }
+.icon-moon { opacity: 1; transform: rotate(0deg); }
+.icon-sun { opacity: 0; transform: rotate(90deg); }
+html[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(-90deg); }
+html[data-theme="dark"] .icon-sun { opacity: 1; transform: rotate(0deg); }
+
+/* ============ صفحات کلی ============ */
+.screen {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+}
+.hidden { display: none !important; }
+
+/* ============ صفحه‌ی ورود ============ */
+.login-screen {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-xl);
+  padding: 44px 34px;
+  text-align: center;
+  animation: cardIn 0.7s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.login-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 22px;
+  border-radius: 22px;
+  background: var(--accent-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(101, 108, 255, 0.35);
+}
+.login-badge svg { width: 30px; height: 30px; }
+
+.login-card h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.login-sub {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.login-form { display: flex; flex-direction: column; gap: 14px; }
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.input-wrap:focus-within {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 4px rgba(124, 159, 255, 0.18);
+}
+.input-wrap svg { width: 19px; height: 19px; color: var(--text-tertiary); flex-shrink: 0; }
+
+.input-wrap input, .composer-input-wrap input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+.input-wrap input::placeholder, .composer-input-wrap input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.btn-primary {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 15px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent-grad);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(101, 108, 255, 0.35);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease, filter .2s ease;
+}
+.btn-primary svg { width: 18px; height: 18px; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(101, 108, 255, 0.45); filter: brightness(1.05); }
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+/* ============ صفحه‌ی چت ============ */
+.chat-screen {
+  flex-direction: column;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  gap: 14px;
+  height: 100dvh;
+}
+
+.chat-header {
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  animation: dropIn 0.6s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header-info { display: flex; align-items: center; gap: 12px; }
+
+.avatar-live {
+  width: 44px; height: 44px;
+  border-radius: 16px;
+  background: var(--accent-grad);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.live-dot {
+  position: absolute;
+  bottom: -2px; left: -2px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2.5px solid var(--bg-1);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.header-text h2 { font-size: 1.02rem; font-weight: 800; }
+.header-text p { font-size: 0.78rem; color: var(--text-secondary); margin-top: 1px; }
+
+.user-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--text-primary);
+}
+
+/* ============ لیست پیام‌ها ============ */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  border-radius: var(--radius-lg);
+  padding: 6px 4px;
+}
+
+.messages-container::-webkit-scrollbar { width: 6px; }
+.messages-container::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 160, 0.35);
+  border-radius: 10px;
+}
+.messages-container::-webkit-scrollbar-track { background: transparent; }
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 20px;
+  min-height: 100%;
+  justify-content: flex-end;
+}
+
+.empty-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  padding: 60px 0;
+}
+.empty-icon { font-size: 2.4rem; margin-bottom: 6px; }
+.empty-state p { font-weight: 700; color: var(--text-secondary); }
+.empty-state span { font-size: 0.85rem; }
+
+/* ============ حباب پیام ============ */
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 78%;
+  animation: bubbleIn 0.45s cubic-bezier(.2,.9,.3,1.2);
+}
+.msg-row.mine { align-self: flex-start; align-items: flex-start; }
+.msg-row.other { align-self: flex-end; align-items: flex-end; }
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.msg-meta {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  margin: 2px 10px 4px;
+  display: flex;
+  gap: 6px;
+}
+.msg-meta .msg-author { font-weight: 700; color: var(--text-secondary); }
+
+.bubble {
+  padding: 11px 16px;
+  border-radius: 20px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  word-break: break-word;
+  box-shadow: 0 4px 14px var(--glass-shadow);
+  position: relative;
+}
+
+.msg-row.mine .bubble {
+  background: var(--bubble-other);
+  color: var(--bubble-other-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-left-radius: 6px;
+}
+
+.msg-row.other .bubble {
+  background: var(--bubble-mine);
+  color: var(--bubble-mine-text);
+  border-bottom-right-radius: 6px;
+}
+
+.msg-time {
+  font-size: 0.68rem;
+  margin-top: 3px;
+  color: var(--text-tertiary);
+  padding: 0 8px;
+}
+
+/* گروه‌بندی پیام‌های پی‌درپی */
+.msg-row.grouped .msg-meta { display: none; }
+
+/* ============ نوار ارسال پیام ============ */
+.composer {
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  animation: dropIn 0.6s cubic-bezier(.16,1,.3,1) 0.1s backwards;
+}
+
+.icon-btn, .send-btn {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), filter .2s ease;
+}
+
+.icon-btn {
+  background: var(--glass-inset);
+  border: 1px solid var(--glass-inset-border);
+  color: var(--text-secondary);
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:hover { transform: scale(1.08); color: var(--accent-1); }
+.icon-btn:active { transform: scale(0.92); }
+
+.composer-input-wrap {
+  flex: 1;
+  border-radius: 22px;
+  padding: 12px 18px;
+}
+
+.send-btn {
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(101, 108, 255, 0.4);
+}
+.send-btn svg { width: 18px; height: 18px; margin-right: -1px; }
+.send-btn:hover { transform: scale(1.08) rotate(-4deg); filter: brightness(1.08); }
+.send-btn:active { transform: scale(0.9); }
+.send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ============ ایموجی پیکر ============ */
+.emoji-picker {
+  position: absolute;
+  bottom: 62px;
+  right: 0;
+  width: 260px;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  animation: popIn 0.25s cubic-bezier(.2,.9,.3,1.3);
+  z-index: 30;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.emoji-picker button {
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  padding: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.emoji-picker button:hover { background: var(--glass-inset); transform: scale(1.2); }
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  z-index: 100;
+  opacity: 0;
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============ ریسپانسیو ============ */
+@media (max-width: 640px) {
+  .chat-screen { padding: 10px; gap: 10px; }
+  .chat-header { padding: 12px 14px; border-radius: var(--radius-md); }
+  .login-card { padding: 34px 22px; }
+  .msg-row { max-width: 88%; }
+  .emoji-picker { width: 220px; grid-template-columns: repeat(5, 1fr); right: -6px; }
+  .theme-toggle { top: 12px; left: 12px; width: 42px; height: 42px; }
+}
+
+/* ============ کاهش حرکت برای کاربران حساس ============ */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .live-dot, .msg-row, .login-card, .chat-header, .composer {
+    animation: none !important;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ============ فوکوس قابل مشاهده برای دسترسی‌پذیری ============ */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2.5px solid var(--accent-1);
+  outline-offset: 2px;
+}
